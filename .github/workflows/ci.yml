@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - name: Build des icônes (mots-clés obligatoires)
         run: cd icons && node build.mjs
@@ -20,7 +20,7 @@ jobs:
     defaults: { run: { working-directory: frontend-next } }
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22, cache: npm, cache-dependency-path: frontend-next/package-lock.json }
       - run: npm ci
       - name: Types générés par Next (PageProps, routes)
@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: 21, cache: maven }
