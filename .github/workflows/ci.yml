@@ -23,6 +23,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm, cache-dependency-path: frontend-next/package-lock.json }
       - run: npm ci
+      - name: Types générés par Next (PageProps, routes)
+        run: npx next typegen
       - run: npx tsc --noEmit
       - run: npm run lint
       - run: npm test
