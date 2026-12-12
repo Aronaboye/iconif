@@ -4,10 +4,27 @@ updates:
     directory: /frontend-next
     schedule: { interval: weekly }
     open-pull-requests-limit: 5
+    groups:
+      # correctifs et versions mineures : une seule pull request par semaine
+      mineures:
+        update-types: [minor, patch]
+    ignore:
+      # les types de Node suivent la version utilisée (Node 22)
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
+      # TypeScript majeur : attendre la prise en charge officielle par Next.js
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
   - package-ecosystem: maven
     directory: /backend
     schedule: { interval: weekly }
     open-pull-requests-limit: 5
+    groups:
+      mineures:
+        update-types: [patch]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly }
+    groups:
+      actions:
+        patterns: ["*"]
