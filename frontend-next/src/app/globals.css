@@ -1,0 +1,192 @@
+/* Iconif — DESIGN.md v7 (2026-12-12, ADR-017) : direction « Figma » de getdesign.md
+   (docs/design-figma.md), adaptée sans les marques Figma (polices propriétaires remplacées par Inter
+   et JetBrains Mono). Cadre monochrome : toile blanche, encre noire, pilules noires pour l'action
+   principale et pilules grises claires pour le reste. Pas d'ombres : filets de 1 px. Le récit passe
+   par de grands aplats (lime, marine ; ADR-020, ADR-022), un seul par écran,
+   séparés par du blanc. Titres très grands, graisses fines, approche négative ; mono en majuscules
+   réservé aux étiquettes. */
+:root {
+  color-scheme: light;
+  /* jetons Figma */
+  /* action principale et liens : bleu banque (ADR-027) ; lime = accent (étiquettes, rail actif, Pro) */
+  --primaire: #13357a;
+  --sur-primaire: #ffffff;
+  --lien: #13357a;
+  --toile: #ffffff;
+  --carte: #ffffff;
+  --puce: #f7f7f5;          /* surface-soft */
+  --puce-2: #ececea;
+  --filet-1: #e6e6e6;       /* hairline */
+  --filet-2: #f1f1f1;       /* hairline-soft */
+  --ink: #000000;
+  --ink-noir: #000000;
+  --ink-sourd: #000000;     /* pas de gris moyen : la graisse porte la hiérarchie */
+  --ink-calme: #8a8a8a;     /* seulement filets pointillés et textes indicatifs des champs */
+  /* Marque (ADR-020, lilas retiré par ADR-022) : lime = la marque et l'action (rail, étiquettes, promo, focus,
+     accent du thème sombre) ; marine = la confiance (offres). Le noir reste l'encre et l'action principale. */
+  --bloc-lime: #dceeb1; --bloc-marine: #13357a;
+  --actif: var(--bloc-lime);
+  --succes: #1ea64a;
+  --halo: var(--bloc-lime);
+  --ombre-1: 0 0 0 1px var(--filet-1);          /* niveau 1 : filet */
+  --ombre-2: 0 4px 16px rgba(0, 0, 0, .06);     /* niveau 2 : menus flottants */
+  --r-xs: 0; --r-sm: 0; --r-md: 0; --r-lg: 0; --r-xl: 0;
+
+  --col: 1200px;
+  --barre: 0px; /* hauteur de la barre haute : 0 sur bureau (rail), 56 px sous 960 px */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --titre: var(--police-sans), 'Inter', system-ui, helvetica, sans-serif;
+  --texte: var(--titre);
+  --mono: var(--police-mono), 'JetBrains Mono', ui-monospace, menlo, monospace;
+}
+
+/* alias des composants : recalculés à la racine et dans les aplats (qui gardent des jetons clairs en thème sombre) */
+:root, .bloc {
+  --blanc: var(--carte);
+  --encre: var(--ink);
+  --encre-2: var(--ink);
+  --gris: var(--ink);
+  --gris-clair: var(--ink-calme);
+  --surface: var(--puce);
+  --surface-2: var(--puce-2);
+  --scene: var(--puce);
+  --filet: var(--filet-1);
+  --sep: var(--filet-2);
+  --t50: var(--puce); --t200: var(--filet-1); --t500: var(--ink); --t700: var(--ink); --t900: var(--ink);
+  --accent: var(--primaire); --accent-600: #0e2860; --accent-50: var(--puce);
+  --valider: var(--ink); --annuler: #c4161c;
+  --nuit: var(--ink); --nuit-ligne: rgba(255,255,255,.16); --nuit-texte: rgba(255,255,255,.8);
+
+}
+
+/* Thème sombre (ADR-019), façon getdesign.md : fond quasi noir, panneaux à filets fins, accent jaune-vert fluo,
+   titres en capitales grasses, étiquettes surlignées. Les aplats pastel gardent leurs jetons clairs. */
+:root[data-theme='sombre'] {
+  color-scheme: dark;
+  --primaire: #d6ff3a; --sur-primaire: #000000; --lien: #d6ff3a; --accent-600: #c6ef22;
+  --toile: #0d0d0e; --carte: #141415; --puce: #1c1c1e; --puce-2: #27272a;
+  --filet-1: #2b2b2e; --filet-2: #212123;
+  --ink: #f4f4f5; --ink-noir: #ffffff; --ink-sourd: #f4f4f5; --ink-calme: #8d8d93;
+  --succes: #6ee787; --annuler: #ff6b6b; --halo: #d6ff3a;
+  --ombre-2: 0 6px 20px rgba(0, 0, 0, .55);
+}
+:root[data-theme='sombre'] .bloc:not(.marine) {
+  --primaire: #13357a; --sur-primaire: #fff; --lien: #13357a; --accent-600: #0e2860;
+  --toile: #fff; --carte: #fff; --puce: #f7f7f5; --puce-2: #ececea; --filet-1: #e6e6e6; --filet-2: #f1f1f1;
+  --ink: #000; --ink-noir: #000; --ink-sourd: #000; --ink-calme: #8a8a8a;
+  color: #000;
+}
+:root[data-theme='sombre'] :is(h1, h2, .titre) { font-weight: 800; text-transform: uppercase; letter-spacing: -0.025em; line-height: 1.02; }
+:root[data-theme='sombre'] .bloc :is(h1, h2) { text-transform: none; font-weight: 340; letter-spacing: -0.012em; }
+:root[data-theme='sombre'] { --actif: var(--puce-2); }
+:root[data-theme='sombre'] .etiquette { background: var(--primaire); color: var(--sur-primaire); }
+:root[data-theme='sombre'] .btn:not(.accent, .valider, .noir, .primaire, .promo) { box-shadow: inset 0 0 0 1px var(--filet-1); }
+:root[data-theme='sombre'] ::selection { background: var(--primaire); color: #000; }
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: calc(var(--barre) + 16px); }
+@media (max-width: 960px) { :root { --barre: 56px; } }
+body { margin: 0; background: var(--toile); color: var(--ink); font: 330 16px/1.45 var(--texte); letter-spacing: -0.14px;
+  font-feature-settings: 'kern'; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+::selection { background: var(--bloc-lime); color: var(--ink); }
+a { color: inherit; }
+img, video { display: block; max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+/* Hiérarchie : titres très grands et fins, approche négative proportionnelle à la taille. */
+h1, .titre { font-family: var(--titre); font-size: clamp(40px, 5.4vw, 64px); line-height: 1.08; font-weight: 340; letter-spacing: -0.015em; }
+h2 { font-family: var(--titre); font-size: clamp(30px, 3.6vw, 44px); line-height: 1.12; font-weight: 340; letter-spacing: -0.012em; }
+h3 { font-family: var(--titre); font-size: 18px; line-height: 1.35; font-weight: 540; letter-spacing: -0.1px; }
+.chapo { font-size: 20px; line-height: 1.4; font-weight: 330; color: var(--ink); max-width: 60ch; }
+.gris { color: var(--ink); font-weight: 320; }
+.petit { font-size: 13px; line-height: 1.4; }
+.num { font-variant-numeric: tabular-nums; }
+.mono, code { font-family: var(--mono); font-size: .92em; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+/* étiquette : mono, majuscules, approche positive (taxonomie, jamais du texte courant) */
+.etiquette { font: 400 13px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .54px; color: #000; width: fit-content; padding: 3px 8px; background: var(--bloc-lime); }
+
+.col { max-width: var(--col); margin: 0 auto; padding: 0 32px; }
+@media (max-width: 600px) { .col { padding: 0 20px; } }
+.section { padding-block: 96px 0; }
+.section:last-child { padding-bottom: 96px; }
+.nuit { background: var(--bloc-marine); color: #fff; }
+
+/* aplats pastel : le récit d'une page ; un seul visible à la fois, séparés par du blanc */
+.bloc { border-radius: 0; padding: 48px; }
+.bloc.lime { background: var(--bloc-lime); }
+.bloc.marine {
+  background: var(--bloc-marine); color: #fff;
+  --primaire: var(--bloc-lime); --sur-primaire: #000; --lien: var(--bloc-lime); --accent-600: #c9e08f;
+  --toile: #13357a; --carte: #1b3f8a; --puce: #224896; --puce-2: #2d55a6; --filet-1: #2d55a6; --filet-2: #224896;
+  --ink: #fff; --ink-noir: #fff; --ink-sourd: #fff; --ink-calme: #b8c6e6;
+}
+:root[data-theme='sombre'] .bloc.marine { --primaire: #d6ff3a; --lien: #d6ff3a; }
+.bloc.lime .etiquette { background: #fff; }
+@media (max-width: 768px) { .bloc { padding: 28px 20px; border-radius: 0; margin-inline: -20px; } }
+
+/* Pilules : noire pour l'action principale, gris clair pour le reste. Jamais de bouton carré. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 8px 20px 9px; border-radius: 0; border: 0;
+  font: 480 16px/1.4 var(--texte); letter-spacing: -0.1px; text-decoration: none; cursor: pointer; white-space: nowrap;
+  background: var(--puce); color: var(--ink); transition: background-color .15s, transform .15s var(--ease);
+}
+.btn:hover { background: var(--puce-2); }
+.btn:active { transform: scale(.98); }
+.btn.accent, .btn.valider, .btn.noir, .btn.primaire { background: var(--primaire); color: var(--sur-primaire); }
+.btn.accent:hover, .btn.valider:hover, .btn.noir:hover, .btn.primaire:hover { background: var(--accent-600); }
+.btn.blanc { background: var(--carte); }
+.btn.promo { background: var(--bloc-lime); color: #000; }
+.btn.grand { min-height: 52px; padding: 10px 24px 11px; font-size: 18px; }
+.btn.lien-bleu { background: none; color: var(--ink); padding: 0 12px; text-decoration: underline; text-underline-offset: 3px; }
+.btn.verre { background: rgba(255,255,255,.16); color: #fff; }
+.btn .fleche { font-weight: 400; }
+.btn:disabled { opacity: .4; cursor: default; transform: none; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* filtres et segments : pilules ; l'état choisi prend la surface de l'action principale */
+.filtres { display: flex; flex-wrap: wrap; gap: 6px; }
+.filtre { min-height: 34px; padding: 0 14px; border-radius: 0; border: 0; background: var(--puce); color: var(--ink); font: 400 14px/1.3 var(--texte); cursor: pointer; }
+.filtre:hover { background: var(--puce-2); }
+.filtre[aria-pressed='true'] { background: var(--primaire); color: var(--sur-primaire); font-weight: 480; }
+.segment { display: inline-flex; padding: 3px; gap: 2px; border-radius: 0; background: var(--puce); }
+.segment button { min-height: 36px; padding: 0 16px; border: 0; border-radius: 0; background: none; color: var(--ink); font: 450 15px/1.3 var(--texte); cursor: pointer; }
+.segment button[aria-pressed='true'] { background: var(--primaire); color: var(--sur-primaire); }
+.segment button:disabled { opacity: .35; cursor: default; }
+
+/* champs : blancs, filet de 1 px, rayon 8 ; le focus est un anneau, pas un changement de fond */
+label.champ { display: grid; gap: 8px; font-size: 14px; line-height: 1.3; font-weight: 450; color: var(--ink); }
+input, textarea {
+  font: 330 16px/1.45 var(--texte); color: var(--ink); background: var(--carte);
+  border: 1px solid var(--filet-1); border-radius: 0; padding: 12px 14px; min-height: 48px; width: 100%;
+}
+input::placeholder, textarea::placeholder { color: var(--ink-calme); }
+textarea { min-height: 128px; resize: vertical; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+input:focus, textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+
+/* icône 2D par masque */
+.ico2d { display: block; width: 100%; aspect-ratio: 1; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; background: currentColor; }
+
+.erreur { color: var(--annuler); font-size: 14px; }
+.ok { color: var(--succes); font-size: 16px; font-weight: 540; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+/* interrupteur « Animations » du rail (core/motion.ts) */
+:root[data-fx='off'] *, :root[data-fx='off'] *::before, :root[data-fx='off'] *::after { transition: none !important; animation: none !important; }
+:root[data-fx='off']::view-transition-group(*), :root[data-fx='off']::view-transition-old(*), :root[data-fx='off']::view-transition-new(*) { animation: none !important; }
+
+/* transition d'une page à l'autre (ADR-012) : fondu court ; l'icône choisie voyage de la grille à sa fiche */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .18s; }
+::view-transition-group(icone-vedette) { animation-duration: .38s; animation-timing-function: var(--ease); }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
+
+/* touche de clavier affichée dans l'interface */
+kbd { font: 400 11px/1 var(--mono); padding: 3px 6px; border-radius: 0; background: var(--puce); color: var(--ink-sourd); }
+
+/* message éphémère (copie, erreur d'export) */
+.toast { position: fixed; z-index: 60; left: 50%; bottom: 24px; transform: translateX(-50%); max-width: calc(100vw - 32px);
+  padding: 12px 20px; border-radius: 0; background: var(--ink); color: #fff; font-size: 14px; line-height: 20px; box-shadow: var(--ombre-2); }
+.toast a { color: var(--bloc-lime); }
+
+/* texte réservé aux lecteurs d'écran */
+.visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -1,0 +1,22 @@
+name: Demande d'icône
+description: Proposer une nouvelle icône
+labels: ["icône"]
+body:
+  - type: input
+    id: nom
+    attributes: { label: Nom de l'icône, placeholder: "ex. virement programmé" }
+    validations: { required: true }
+  - type: textarea
+    id: usage
+    attributes: { label: Où sert-elle ?, description: Écran, parcours, message affiché à l'utilisateur. }
+    validations: { required: true }
+  - type: input
+    id: mots
+    attributes: { label: Mots-clés (FR et EN), placeholder: "virement, planifié, transfer, scheduled" }
+  - type: checkboxes
+    id: regles
+    attributes:
+      label: Règles
+      options:
+        - label: L'icône ne représente aucune marque ni devise réelle.
+          required: true

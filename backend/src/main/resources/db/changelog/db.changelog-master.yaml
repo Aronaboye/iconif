@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/0001-schema.sql
+  - include:
+      file: db/changelog/0004-collections-3d.sql
+  - include:
+      file: db/changelog/0006-mots-cles.sql
+  # Généré par icons/build.mjs depuis icons/src/liste.mjs : rejoué à chaque modification.
+  - include:
+      file: db/changelog/0002-catalogue.sql
+  - include:
+      file: db/changelog/0003-demo.sql
+  - include:
+      file: db/changelog/0005-favoris.sql

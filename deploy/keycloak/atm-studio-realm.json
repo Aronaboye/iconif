@@ -1,0 +1,121 @@
+{
+  "realm": "atm-studio",
+  "enabled": true,
+  "displayName": "Iconif",
+  "loginTheme": "atm-studio",
+  "internationalizationEnabled": true,
+  "supportedLocales": [
+    "fr"
+  ],
+  "defaultLocale": "fr",
+  "sslRequired": "external",
+  "registrationAllowed": true,
+  "registrationEmailAsUsername": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "rememberMe": true,
+  "verifyEmail": false,
+  "bruteForceProtected": true,
+  "failureFactor": 8,
+  "accessTokenLifespan": 900,
+  "ssoSessionIdleTimeout": 43200,
+  "ssoSessionMaxLifespan": 2592000,
+  "roles": {
+    "realm": [
+      {
+        "name": "admin",
+        "description": "Équipe Iconif : demandes Studio et abonnements"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "atm-studio-front",
+      "name": "ATM Studio",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "protocol": "openid-connect",
+      "rootUrl": "http://localhost:4310",
+      "baseUrl": "http://localhost:4310",
+      "redirectUris": [
+        "http://localhost:4310/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4310"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:4310/*"
+      },
+      "defaultClientScopes": [
+        "basic",
+        "acr",
+        "profile",
+        "email",
+        "roles",
+        "web-origins"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "admin@atmstudio.local",
+      "email": "admin@atmstudio.local",
+      "emailVerified": true,
+      "firstName": "Équipe",
+      "lastName": "ATM Studio",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "admin",
+        "default-roles-atm-studio"
+      ]
+    },
+    {
+      "username": "pro@atmstudio.local",
+      "email": "pro@atmstudio.local",
+      "emailVerified": true,
+      "firstName": "Designer",
+      "lastName": "Pro",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "pro",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-atm-studio"
+      ]
+    },
+    {
+      "username": "libre@atmstudio.local",
+      "email": "libre@atmstudio.local",
+      "emailVerified": true,
+      "firstName": "Designer",
+      "lastName": "Libre",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "libre",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "default-roles-atm-studio"
+      ]
+    }
+  ]
+}

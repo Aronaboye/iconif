@@ -1,0 +1,6 @@
+# fins de ligne : texte normalisé, scripts shell en LF
+* text=auto
+*.sh text eol=lf
+mvnw text eol=lf
+*.webp binary
+*.png binary

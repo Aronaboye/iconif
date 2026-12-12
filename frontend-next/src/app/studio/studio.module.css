@@ -1,0 +1,20 @@
+.hero { padding: 88px 0 112px; }
+.grilleHero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 56px; align-items: center; }
+.texte { display: grid; gap: 24px; }
+.texte h1 { font-size: clamp(44px, 6vw, 84px); line-height: 1.05; }
+.ecrans { position: relative; display: grid; }
+.e1 { width: 78%; }
+.e2 { width: 70%; justify-self: end; margin-top: -26%; position: relative; z-index: 1; }
+@media (max-width: 960px) { .grilleHero { grid-template-columns: minmax(0, 1fr); } .hero { padding: 56px 0 80px; } }
+.points { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 40px; border-top: 1px solid var(--filet); }
+.points > div { padding: 24px 24px 0 0; display: grid; gap: 8px; align-content: start; }
+.points > div + div { border-left: 1px solid var(--filet); padding-left: 24px; }
+@media (max-width: 900px) { .points { grid-template-columns: repeat(2, minmax(0, 1fr)); } .points > div:nth-child(3) { border-left: 0; padding-left: 0; } }
+@media (max-width: 560px) { .points { grid-template-columns: minmax(0, 1fr); } .points > div + div { border-left: 0; padding-left: 0; border-top: 1px solid var(--filet); margin-top: 24px; } }
+.deux { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 56px; }
+.deux h2 + p { margin-top: 16px; }
+@media (max-width: 900px) { .deux { grid-template-columns: minmax(0, 1fr); gap: 32px; } }
+.form { display: grid; gap: 16px; }
+.form :global(.btn) { justify-self: start; }
+.ligne { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 560px) { .ligne { grid-template-columns: minmax(0, 1fr); } }

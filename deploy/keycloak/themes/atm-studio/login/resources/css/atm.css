@@ -1,0 +1,376 @@
+/*
+ * Thème de connexion « atm-studio » — DESIGN.md d'ATM Studio (v6 « Gemini », ADR-011 : bloc en fin de fichier).
+ * Scène « nuit » vert canard avec les icônes 3D qui flottent à gauche, formulaire blanc à droite.
+ * Bouton principal terracotta, Inter, filets fins, aucune ombre.
+ * Surcharges PatternFly 5 (Keycloak 26).
+ */
+:root {
+  --nuit: #0B0B0C;
+  --nuit-2: #1C1C1E;
+  --t500: #0B0B0C;
+  --accent: #0B0B0C;
+  --accent-700: #2A2A2C;
+  --accent-800: #000000;
+  --creme: #F3E3C8;
+
+  --ink: #0B0B0C;
+  --body: #33474A;
+  --muted: #5B6B6E;
+  --placeholder: #8A989A;
+  --line: transparent;
+  --line-strong: #BFCCCE;
+  --canvas: #ffffff;
+  --surface-soft: #F4F4F2;
+  --error: #B42318;
+  --error-soft: #FEF0EE;
+  --card: var(--canvas);
+  --r-field: 10px;
+  --r-card: 16px;
+  --font: 'Google Sans Flex', 'Google Sans', Inter, system-ui, sans-serif;
+  --titre: var(--font);
+
+  --pf-v5-global--FontFamily--text: var(--font);
+  --pf-v5-global--FontFamily--heading: var(--font);
+  --pf-v5-global--FontFamily--text--vf: var(--font);
+  --pf-v5-global--FontFamily--heading--vf: var(--font);
+  --pf-v5-global--Color--100: var(--ink);
+  --pf-v5-global--Color--200: var(--muted);
+  --pf-v5-global--BorderColor--100: var(--line);
+  --pf-v5-global--BackgroundColor--100: var(--card);
+  --pf-v5-global--primary-color--100: var(--t500);
+  --pf-v5-global--link--Color: var(--t500);
+  --pf-v5-global--link--Color--hover: var(--ink);
+  --pf-v5-global--danger-color--100: var(--error);
+  --pf-v5-global--BorderRadius--sm: var(--r-field);
+}
+
+/* Variables de composant PatternFly ----------------------------------------------------------- */
+.atm-main .pf-v5-c-button {
+  --pf-v5-c-button--BorderRadius: var(--r-field);
+  --pf-v5-c-button--FontWeight: 600;
+  --pf-v5-c-button--FontSize: 14px;
+  --pf-v5-c-button--PaddingTop: 11px;
+  --pf-v5-c-button--PaddingBottom: 11px;
+  --pf-v5-c-button--m-primary--BackgroundColor: var(--accent);
+  --pf-v5-c-button--m-primary--hover--BackgroundColor: var(--accent-700);
+  --pf-v5-c-button--m-primary--focus--BackgroundColor: var(--accent-700);
+  --pf-v5-c-button--m-primary--active--BackgroundColor: var(--accent-800);
+  --pf-v5-c-button--m-primary--Color: #fff;
+  --pf-v5-c-button--m-primary--hover--Color: #fff;
+  --pf-v5-c-button--m-primary--focus--Color: #fff;
+  --pf-v5-c-button--m-primary--active--Color: #fff;
+  --pf-v5-c-button--m-secondary--BackgroundColor: var(--card);
+  --pf-v5-c-button--m-secondary--Color: var(--ink);
+  --pf-v5-c-button--m-secondary--after--BorderColor: var(--line-strong);
+  --pf-v5-c-button--m-secondary--hover--BackgroundColor: var(--surface-soft);
+  --pf-v5-c-button--m-secondary--hover--Color: var(--ink);
+  --pf-v5-c-button--m-secondary--hover--after--BorderColor: var(--line-strong);
+  --pf-v5-c-button--m-secondary--focus--BackgroundColor: var(--surface-soft);
+  --pf-v5-c-button--m-secondary--focus--Color: var(--ink);
+  --pf-v5-c-button--m-secondary--focus--after--BorderColor: var(--ink);
+  --pf-v5-c-button--m-secondary--active--Color: var(--ink);
+  --pf-v5-c-button--m-secondary--active--after--BorderColor: var(--ink);
+  --pf-v5-c-button--m-link--Color: var(--ink);
+}
+
+.atm-main .pf-v5-c-form-control {
+  --pf-v5-c-form-control--FontSize: 14px;
+  --pf-v5-c-form-control--PaddingTop: 11px;
+  --pf-v5-c-form-control--PaddingBottom: 11px;
+  --pf-v5-c-form-control--before--BorderTopColor: var(--line);
+  --pf-v5-c-form-control--before--BorderRightColor: var(--line);
+  --pf-v5-c-form-control--before--BorderBottomColor: var(--line);
+  --pf-v5-c-form-control--before--BorderLeftColor: var(--line);
+  --pf-v5-c-form-control--after--BorderBottomColor: transparent;
+  --pf-v5-c-form-control--hover--after--BorderBottomColor: transparent;
+  --pf-v5-c-form-control--focus--after--BorderBottomColor: transparent;
+  --pf-v5-c-form-control--after--BorderBottomWidth: 0;
+  --pf-v5-c-form-control--hover--after--BorderBottomWidth: 0;
+  --pf-v5-c-form-control--focus--after--BorderBottomWidth: 0;
+}
+
+.atm-main .pf-v5-c-login__main {
+  --pf-v5-c-login__main--BackgroundColor: var(--card);
+  --pf-v5-c-login__main--BoxShadow: none;
+}
+
+/* Champs */
+.atm-main .pf-v5-c-form__label-text { font-size: 13px; font-weight: 600; color: var(--body); }
+.atm-main .pf-v5-c-form-control { border-radius: var(--r-field); background: var(--card); }
+.atm-main .pf-v5-c-form-control::before,
+.atm-main .pf-v5-c-form-control::after { border-radius: var(--r-field); }
+.atm-main .pf-v5-c-form-control:hover::before { border-color: var(--line-strong); }
+.atm-main .pf-v5-c-form-control:focus-within::before { border-width: 1.6px; border-color: var(--ink); }
+/* En erreur, PatternFly remplace le bas de la bordure par un trait séparé (masqué ici) : la
+   bordure rouge est donc redessinée en entier. */
+.atm-main .pf-v5-c-form-control.pf-m-error::before { border: 1px solid var(--error); }
+.atm-main .pf-v5-c-input-group .pf-v5-c-form-control.pf-m-error::before { border-width: 0; }
+.atm-main .pf-v5-c-form-control > input { color: var(--ink); }
+.atm-main .pf-v5-c-form-control > input::placeholder { color: var(--placeholder); opacity: 1; }
+.atm-main .pf-v5-c-form-control > input:focus { outline: none; }
+.atm-main .pf-v5-c-form-control.pf-m-readonly { background: var(--surface-soft); }
+
+/* Mot de passe et bouton « afficher » : une seule bordure, dessinée sur le groupe entier ; le
+   champ et le bouton à l'intérieur n'ont plus de bordure propre. */
+.atm-main .pf-v5-c-input-group {
+  border: 1px solid var(--line);
+  border-radius: var(--r-field);
+  background: var(--card);
+}
+.atm-main .pf-v5-c-input-group:hover { border-color: var(--line-strong); }
+.atm-main .pf-v5-c-input-group:focus-within { border-color: var(--ink); box-shadow: 0 0 0 .6px var(--ink); }
+.atm-main .pf-v5-c-input-group:has(.pf-m-error) { border-color: var(--error); }
+.atm-main .pf-v5-c-input-group .pf-v5-c-form-control::before,
+.atm-main .pf-v5-c-input-group .pf-v5-c-form-control::after { border-width: 0; }
+.atm-main .pf-v5-c-input-group .pf-v5-c-form-control { background: transparent; }
+.atm-main .pf-v5-c-input-group .pf-v5-c-button.pf-m-control {
+  --pf-v5-c-button--m-control--after--BorderWidth: 0;
+  --pf-v5-c-button--m-control--hover--after--BorderBottomWidth: 0;
+  --pf-v5-c-button--m-control--focus--after--BorderBottomWidth: 0;
+  --pf-v5-c-button--m-control--active--after--BorderBottomWidth: 0;
+  --pf-v5-c-button--m-control--BackgroundColor: transparent;
+  --pf-v5-c-button--m-control--hover--BackgroundColor: transparent;
+  --pf-v5-c-button--m-control--focus--BackgroundColor: transparent;
+  --pf-v5-c-button--m-control--active--BackgroundColor: transparent;
+  --pf-v5-c-button--m-control--Color: var(--muted);
+  --pf-v5-c-button--m-control--hover--Color: var(--ink);
+  --pf-v5-c-button--m-control--focus--Color: var(--ink);
+  height: 100%;
+  border-radius: 0 var(--r-field) var(--r-field) 0;
+}
+.atm-main .pf-v5-c-input-group .pf-v5-c-button.pf-m-control:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+
+.atm-main .pf-v5-c-form__helper-text { margin-top: 12px; }
+.atm-main .pf-v5-c-helper-text__item-text { font-size: 12px; }
+.atm-main .pf-v5-c-helper-text__item-text.pf-m-error { color: var(--error); }
+
+/* Case à cocher et liens */
+.atm-main .pf-v5-c-check__input { accent-color: var(--ink); width: 16px; height: 16px; }
+.atm-main .pf-v5-c-check__label { font-size: 13px; font-weight: 500; color: var(--body); }
+.atm-main a,
+.atm-main .pf-v5-c-button.pf-m-link {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.atm-main a:hover { text-decoration: underline; text-underline-offset: 2px; }
+.atm-main .pf-v5-c-button.pf-m-primary,
+.atm-main .pf-v5-c-button.pf-m-secondary { min-height: 44px; text-decoration: none; }
+.atm-main .pf-v5-c-button.pf-m-primary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.atm-main .pf-v5-c-form__actions { margin-top: 10px; }
+
+/* Messages (identifiants invalides, information…) */
+.atm-main .pf-v5-c-alert {
+  --pf-v5-c-alert--BoxShadow: none;
+  border: 1px solid var(--line);
+  border-radius: var(--r-field);
+  background: var(--surface-soft);
+  padding: 10px 12px;
+}
+.atm-main .pf-v5-c-alert::before { display: none; }
+.atm-main .pf-v5-c-alert.pf-m-danger { background: var(--error-soft); border-color: #f6d2c8; }
+.atm-main .pf-v5-c-alert.pf-m-danger .pf-v5-c-alert__icon,
+.atm-main .pf-v5-c-alert.pf-m-danger .pf-v5-c-alert__title { color: var(--error); }
+.atm-main .pf-v5-c-alert__title { font-weight: 600; font-size: 14px; }
+
+/* Double authentification : QR code et clé lisibles */
+.atm-main #kc-totp-secret-qr-code { border: 1px solid var(--line); border-radius: var(--r-field); padding: 8px; }
+.atm-main #kc-totp-secret-key { font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+
+
+/* Page : scène à gauche, formulaire à droite --------------------------------------------- */
+html.login-pf, .login-pf body {
+  background: var(--canvas); color: var(--ink); font-family: var(--font);
+  -webkit-font-smoothing: antialiased; height: auto; min-height: 100%;
+}
+.atm-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
+  grid-template-areas: "scene stage" "scene bas";
+}
+
+.atm-scene {
+  grid-area: scene; position: relative; overflow: hidden; isolation: isolate;
+  background: var(--nuit);
+  display: flex; align-items: flex-end; padding: 56px;
+}
+/* grain léger */
+.atm-scene::after {
+  content: ''; position: absolute; inset: 0; z-index: 0; opacity: .14; pointer-events: none; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.atm-lueur {
+  position: absolute; inset: -20%; z-index: -1;
+  display: none;
+}
+.atm-flotte {
+  position: absolute; width: clamp(110px, 13vw, 190px); height: auto; z-index: 1;
+  filter: drop-shadow(0 24px 24px rgba(0, 0, 0, .45));
+}
+.f1 { top: 9%; left: 10%; animation-delay: -1s; }
+.f2 { top: 14%; right: 12%; width: clamp(90px, 10vw, 150px); animation-delay: -3s; }
+.f3 { top: 40%; left: 38%; width: clamp(130px, 15vw, 220px); animation-delay: -5s; }
+.f4 { top: 47%; right: 6%; width: clamp(80px, 9vw, 130px); animation-delay: -2s; }
+.atm-accroche { position: relative; z-index: 2; color: #fff; max-width: 30rem; }
+.atm-marque { display: flex; align-items: center; gap: 10px; font-family: var(--titre); font-weight: 700; font-size: 18px; color: #fff; margin: 0 0 18px; }
+.atm-titre { font-family: var(--titre); font-size: clamp(34px, 3.6vw, 52px); line-height: 1; letter-spacing: -0.03em; font-weight: 700; margin: 0; }
+.atm-sous { margin: 14px 0 0; color: rgba(255, 255, 255, .72); font-size: 16px; line-height: 1.6; }
+
+@keyframes atm-flotte { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-18px) rotate(2deg); } }
+@keyframes atm-respire { from { transform: translate3d(-2%, 0, 0) scale(1); } to { transform: translate3d(3%, -3%, 0) scale(1.08); } }
+@keyframes atm-entree { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .atm-flotte, .atm-lueur, .atm-main { animation: none !important; } }
+
+.atm-stage {
+  grid-area: stage; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 28px; padding: 48px 32px 24px;
+}
+.atm-logo { display: none; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
+
+/* Carte ---------------------------------------------------------------------------------- */
+.atm-main.pf-v5-c-login {
+  display: block; width: 100%; max-width: 420px; min-width: 0; min-height: 0; padding: 0; background: none;
+  animation: atm-entree .6s cubic-bezier(.2, .7, .2, 1) both;
+}
+.atm-main .pf-v5-c-login__container { display: block; width: 100%; max-width: none; padding: 0; margin: 0; }
+.atm-main .pf-v5-c-login__header { display: none; }
+.atm-main .pf-v5-c-login__main { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+.atm-main .pf-v5-c-login__main-header { display: block; border-top: 0; padding: 0 0 28px; }
+.atm-main #kc-page-title { font-family: var(--titre); font-size: 36px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; color: var(--ink); }
+.atm-subtitle { margin: 10px 0 0; font-size: 15px; line-height: 1.55; color: var(--muted); }
+.atm-main .pf-v5-c-login__main-body { padding: 0; }
+.atm-main .pf-v5-c-login__main-footer { padding: 0; }
+.atm-main .pf-v5-c-login__main-footer-band { margin-top: 24px; padding: 20px 0 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--muted); text-align: left; }
+.atm-main .pf-v5-c-form { gap: 16px; }
+.atm-main .pf-v5-c-login__main-header-utilities { margin-top: 16px; }
+.atm-main .pf-v5-c-button.pf-m-primary { border-radius: 10px; min-height: 48px; font-size: 15px; }
+.atm-main .pf-v5-c-form-control > input { min-height: 46px; font-size: 16px; }
+
+.atm-bottom { grid-area: bas; padding: 0 0 28px; font-size: 13px; color: var(--muted); text-align: center; }
+
+@media (max-width: 900px) {
+  .atm-page { grid-template-columns: minmax(0, 1fr); grid-template-areas: "scene" "stage" "bas"; grid-template-rows: auto 1fr auto; }
+  .atm-scene { min-height: 220px; padding: 28px 20px; }
+  .atm-accroche { display: none; }
+  .f1 { top: 18%; left: 6%; } .f2 { top: 10%; right: 8%; } .f3 { top: 22%; left: 36%; } .f4 { display: none; }
+  .atm-stage { justify-content: flex-start; padding: 28px 20px 24px; }
+}
+
+
+/* v5 : aucun contour, champs en aplat gris */
+.atm-main .pf-v5-c-form-control, .atm-main .pf-v5-c-input-group { background: #F4F4F2; border: 0; }
+.atm-main .pf-v5-c-form-control::before, .atm-main .pf-v5-c-form-control::after { border-width: 0 !important; }
+.atm-main .pf-v5-c-input-group:focus-within, .atm-main .pf-v5-c-form-control:focus-within { box-shadow: 0 0 0 2px #0B0B0C; background: #fff; }
+.atm-main .pf-v5-c-input-group:has(.pf-m-error) { box-shadow: 0 0 0 2px var(--error); }
+.atm-main .pf-v5-c-login__main-footer-band { border-top: 0; }
+
+
+/* v6 « Gemini » (ADR-011) : toile blanc cassé, scène blanche avec halo bleu, carte blanche,
+   bouton pilule bleu ciel à libellé noir, champs blancs en pilule, Google Sans Flex légère. */
+:root { --canvas: #faf9f9; --card: #ffffff; --ink: #1f1f1f; --body: #444746; --muted: #444746; --error: #b3261e; --error-soft: #fcefee; }
+html.login-pf, .login-pf body { background: #faf9f9; color: #1f1f1f; }
+.atm-scene { background: #ffffff; }
+.atm-scene::after { display: none; }
+.atm-scene::before {
+  content: ''; position: absolute; z-index: -1; left: 50%; top: 55%; width: 120%; height: 80%; transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, #c2e2fd 0%, #e3f0fc 45%, #f6f9fc 70%, transparent 100%); filter: blur(24px); pointer-events: none;
+}
+.atm-flotte { filter: drop-shadow(0 12px 16px rgba(0, 0, 0, .12)); }
+.atm-accroche, .atm-marque { color: #1f1f1f; }
+.atm-marque { font-weight: 500; letter-spacing: 0; }
+.atm-titre { font-weight: 320; font-size: 36px; line-height: 44px; letter-spacing: 0; }
+.atm-sous { color: #444746; font-size: 17px; line-height: 24px; }
+.atm-main.pf-v5-c-login { background: #ffffff; border-radius: 28px; padding: 32px; box-shadow: 0 0 20px rgba(0, 0, 0, .04); }
+.atm-main #kc-page-title { font-weight: 350; font-size: 28px; line-height: 36px; letter-spacing: 0; }
+.atm-main .pf-v5-c-form__label-text { font-weight: 400; color: #444746; }
+.atm-main .pf-v5-c-button {
+  --pf-v5-c-button--BorderRadius: 9999px;
+  --pf-v5-c-button--FontWeight: 500;
+  --pf-v5-c-button--m-primary--BackgroundColor: #9dd2ff;
+  --pf-v5-c-button--m-primary--hover--BackgroundColor: #86c6fb;
+  --pf-v5-c-button--m-primary--focus--BackgroundColor: #86c6fb;
+  --pf-v5-c-button--m-primary--active--BackgroundColor: #86c6fb;
+  --pf-v5-c-button--m-primary--Color: #000;
+  --pf-v5-c-button--m-primary--hover--Color: #000;
+  --pf-v5-c-button--m-primary--focus--Color: #000;
+  --pf-v5-c-button--m-primary--active--Color: #000;
+  --pf-v5-c-button--m-secondary--BackgroundColor: #f2f0f0;
+  --pf-v5-c-button--m-secondary--hover--BackgroundColor: #e8e6e6;
+  --pf-v5-c-button--m-secondary--after--BorderColor: transparent;
+  --pf-v5-c-button--m-secondary--hover--after--BorderColor: transparent;
+}
+.atm-main .pf-v5-c-button.pf-m-primary { border-radius: 9999px; font-size: 14px; }
+.atm-main .pf-v5-c-button.pf-m-primary:focus-visible { outline-color: #0b57d0; }
+.atm-main .pf-v5-c-form-control, .atm-main .pf-v5-c-input-group { background: #faf9f9; border-radius: 9999px; }
+.atm-main .pf-v5-c-form-control::before, .atm-main .pf-v5-c-form-control::after { border-radius: 9999px; }
+.atm-main .pf-v5-c-input-group .pf-v5-c-button.pf-m-control { border-radius: 0 9999px 9999px 0; }
+.atm-main .pf-v5-c-form-control > input { padding-inline: 18px; }
+.atm-main .pf-v5-c-input-group:focus-within, .atm-main .pf-v5-c-form-control:focus-within { background: #fff; box-shadow: 0 2px 8px -2px rgba(0, 0, 0, .16), 0 0 0 2px #c2e2fd; }
+.atm-main a, .atm-main .pf-v5-c-button.pf-m-link { color: #0b57d0; font-weight: 500; }
+.atm-main .pf-v5-c-check__input { accent-color: #0b57d0; }
+.atm-main .pf-v5-c-alert { border-radius: 20px; background: #f2f0f0; }
+.atm-main .pf-v5-c-alert.pf-m-danger { background: var(--error-soft); border-color: transparent; }
+@media (max-width: 900px) { .atm-main.pf-v5-c-login { padding: 24px 20px; } }
+
+
+/* v8 « Iconif » (ADR-017 à ADR-023) : remplace le bloc v6. Angles droits partout, Inter,
+   encre noire, scène marine avec étiquette lime, champs à filet fin, bouton noir rectangulaire.
+   Thème sombre selon la préférence du système (la page de connexion est sur un autre domaine que le site). */
+:root {
+  --canvas: #ffffff; --card: #ffffff; --ink: #000000; --body: #000000; --muted: #6b6b6b; --line-strong: #e6e6e6;
+  --lime: #dceeb1; --marine: #13357a; --focus: #13357a;
+  --font: Inter, 'Segoe UI', system-ui, sans-serif; --titre: var(--font);
+  --r-field: 0; --r-card: 0;
+}
+html.login-pf, .login-pf body { background: var(--canvas); color: var(--ink); }
+.atm-page *, .atm-page *::before, .atm-page *::after { border-radius: 0 !important; }
+.atm-scene { background: var(--marine); }
+.atm-scene::before { display: none; }
+.atm-flotte { filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .35)); }
+.atm-accroche, .atm-marque { color: #fff; }
+.atm-marque { font-weight: 500; font-size: 20px; }
+.atm-titre { font-weight: 340; font-size: clamp(36px, 3.6vw, 52px); line-height: 1.05; letter-spacing: -0.02em; color: #fff; }
+.atm-sous { color: rgba(255, 255, 255, .78); font-size: 17px; line-height: 1.5; }
+.atm-sous::before { content: 'ICÔNES · FINANCE'; display: block; width: fit-content; margin-bottom: 14px; padding: 3px 8px; background: var(--lime); color: #000;
+  font: 400 12px/1.3 ui-monospace, 'JetBrains Mono', monospace; letter-spacing: .54px; }
+.atm-main.pf-v5-c-login { background: var(--card); padding: 32px; box-shadow: none; border: 1px solid var(--line-strong); }
+.atm-main #kc-page-title { font-weight: 400; font-size: 32px; line-height: 1.1; letter-spacing: -0.02em; color: var(--ink); }
+.atm-main .pf-v5-c-form__label-text { font-weight: 400; color: var(--ink); }
+.atm-main .pf-v5-c-button {
+  --pf-v5-c-button--BorderRadius: 0;
+  --pf-v5-c-button--m-primary--BackgroundColor: #13357a; --pf-v5-c-button--m-primary--hover--BackgroundColor: #0e2860;
+  --pf-v5-c-button--m-primary--focus--BackgroundColor: #0e2860; --pf-v5-c-button--m-primary--active--BackgroundColor: #0e2860;
+  --pf-v5-c-button--m-primary--Color: #fff; --pf-v5-c-button--m-primary--hover--Color: #fff;
+  --pf-v5-c-button--m-primary--focus--Color: #fff; --pf-v5-c-button--m-primary--active--Color: #fff;
+  --pf-v5-c-button--m-secondary--BackgroundColor: #f7f7f5; --pf-v5-c-button--m-secondary--hover--BackgroundColor: #ececea;
+}
+.atm-main .pf-v5-c-button.pf-m-primary:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+.atm-main .pf-v5-c-form-control, .atm-main .pf-v5-c-input-group { background: var(--card); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.atm-main .pf-v5-c-input-group:focus-within, .atm-main .pf-v5-c-form-control:focus-within { background: var(--card); box-shadow: inset 0 0 0 2px var(--focus); }
+.atm-main .pf-v5-c-form-control > input { color: var(--ink); }
+.atm-main a, .atm-main .pf-v5-c-button.pf-m-link { color: var(--ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.atm-main .pf-v5-c-check__input { accent-color: #13357a; }
+.atm-main .pf-v5-c-alert { background: #f7f7f5; }
+.atm-logo { color: var(--ink); font-weight: 500; }
+.atm-bottom { color: var(--muted); }
+
+@media (prefers-color-scheme: dark) {
+  :root { --canvas: #0d0d0e; --card: #141415; --ink: #f4f4f5; --body: #f4f4f5; --muted: #8d8d93; --line-strong: #2b2b2e; --focus: #d6ff3a; --error-soft: #2a1514; }
+  .atm-scene { background: #141415; border-right: 1px solid #2b2b2e; }
+  .atm-sous::before { background: #d6ff3a; }
+  .atm-main #kc-page-title { font-weight: 800; text-transform: uppercase; letter-spacing: -0.025em; }
+  .atm-main .pf-v5-c-button {
+    --pf-v5-c-button--m-primary--BackgroundColor: #d6ff3a; --pf-v5-c-button--m-primary--hover--BackgroundColor: #c6ef22;
+    --pf-v5-c-button--m-primary--focus--BackgroundColor: #c6ef22; --pf-v5-c-button--m-primary--active--BackgroundColor: #c6ef22;
+    --pf-v5-c-button--m-primary--Color: #000; --pf-v5-c-button--m-primary--hover--Color: #000;
+    --pf-v5-c-button--m-primary--focus--Color: #000; --pf-v5-c-button--m-primary--active--Color: #000;
+    --pf-v5-c-button--m-secondary--BackgroundColor: #1c1c1e; --pf-v5-c-button--m-secondary--hover--BackgroundColor: #27272a;
+  }
+  .atm-main .pf-v5-c-form-control > input, .atm-main .pf-v5-c-form__label-text { color: var(--ink); }
+  .atm-main .pf-v5-c-alert { background: #1c1c1e; color: var(--ink); }
+  .atm-main .pf-v5-c-check__input { accent-color: #d6ff3a; }
+}
+.atm-main .pf-v5-c-alert__title, .atm-main .pf-v5-c-alert__description, .atm-main .pf-v5-c-alert .kc-feedback-text { color: var(--ink); }
+.atm-main .pf-v5-c-alert__icon { color: var(--ink); }

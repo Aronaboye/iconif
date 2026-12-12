@@ -1,0 +1,15 @@
+name: Bug
+description: Signaler un problème (pas une faille de sécurité : voir SECURITY.md)
+labels: ["bug"]
+body:
+  - type: textarea
+    id: quoi
+    attributes: { label: Que se passe-t-il ?, description: Et qu'attendiez-vous ? }
+    validations: { required: true }
+  - type: textarea
+    id: etapes
+    attributes: { label: Étapes pour reproduire }
+    validations: { required: true }
+  - type: input
+    id: env
+    attributes: { label: Navigateur, système, commit }

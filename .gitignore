@@ -1,0 +1,28 @@
+# dépendances et sorties de compilation
+node_modules/
+.next/
+out/
+backend/target/
+*.tsbuildinfo
+next-env.d.ts
+
+# journaux et fichiers locaux
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# aperçus de travail Blender (régénérables en quelques secondes)
+icons/sources/blender/**/*-apercu.png
+icons/sources/blender/**/*@apercu*.png
+
+# sorties générées par icons/build.mjs (à régénérer en local)
+icons/dist/
+# rendus et sources 3D : hors du dépôt public (offres payantes, ADR-033)
+icons/sources/
+__pycache__/
+.impeccable/

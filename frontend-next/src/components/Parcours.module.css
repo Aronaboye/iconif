@@ -1,0 +1,11 @@
+.hote { display: grid; gap: 18px; }
+.controle { display: flex; align-items: center; gap: 14px; }
+.lecture { flex: none; width: 44px; height: 44px; border-radius: 0; border: 0; background: var(--primaire); color: var(--sur-primaire); display: grid; place-items: center; cursor: pointer; }
+.lecture:hover { background: var(--accent-600); }
+.pistes { flex: 1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 0; padding: 0; list-style: none; }
+.pistes button { width: 100%; display: grid; gap: 8px; padding: 6px 0; background: none; border: 0; cursor: pointer; color: inherit; text-align: left; }
+.barre { height: 3px; border-radius: 0; background: var(--surface-2); overflow: hidden; }
+.plein { display: block; height: 100%; background: var(--lien); border-radius: 0; }
+.nom { font-family: var(--mono); font-size: 11px; color: var(--gris); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pistes button[aria-current] .nom { color: var(--encre); }
+@media (max-width: 560px) { .nom { display: none; } }

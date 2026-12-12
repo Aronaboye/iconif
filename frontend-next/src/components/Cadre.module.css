@@ -1,0 +1,78 @@
+.hote { display: block; min-height: 100dvh; }
+.evitement { position: absolute; left: 12px; top: -60px; z-index: 50; padding: 10px 16px; border-radius: 0; background: var(--carte); box-shadow: var(--ombre-2); }
+.evitement:focus { top: 12px; }
+
+.rail {
+  position: fixed; inset: 0 auto 0 0; z-index: 30; width: 288px; background: var(--carte); border-right: 1px solid var(--filet);
+  display: flex; flex-direction: column; padding: 16px 15px 12px; overflow-y: auto;
+}
+.tete { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 0 6px; margin-bottom: 28px; }
+.marque { text-decoration: none; color: var(--ink); }
+.compte { font-size: 12px; line-height: 16px; color: var(--ink-calme); }
+.items { display: grid; gap: 2px; }
+.items a {
+  display: flex; align-items: center; gap: 12px; min-height: 36px; padding: 0 12px 0 10px; border-radius: 0;
+  color: var(--ink-noir); text-decoration: none; font-size: 14px; line-height: 20px; transition: background-color .15s;
+}
+.items a:hover { background: var(--toile); }
+.items a.actif { background: var(--actif); box-shadow: inset 3px 0 0 var(--primaire); font-weight: 540; }
+.items .ico { flex: 0 0 22px; width: 22px; height: 22px; color: var(--ink); }
+.piedRail { margin-top: auto; display: grid; gap: 10px; padding-top: 24px; }
+.avis { font-size: 13px; line-height: 17px; color: var(--ink-noir); padding: 0 8px; }
+.ligneRail { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fx { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; padding: 4px 4px 4px 8px; border-radius: 0; cursor: pointer;
+  font: 400 13px/17px var(--texte); color: var(--ink-sourd); }
+.fx:hover { background: var(--toile); }
+.interrupteur { position: relative; width: 28px; height: 16px; border-radius: 999px; /* exception aux angles droits (ADR-022) */ background: var(--puce-2); transition: background-color .15s; }
+.interrupteur i { position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: transform .15s var(--ease); }
+.fx[aria-checked='true'] .interrupteur { background: var(--primaire); }
+.fx[aria-checked='true'] .interrupteur i { background: var(--sur-primaire); }
+.fx[aria-checked='true'] .interrupteur i { transform: translateX(12px); }
+.lienRail { font-size: 13px; line-height: 17px; color: var(--lien); text-decoration: none; padding: 4px 8px; justify-self: start; border-radius: 0; }
+.lienRail:hover { background: var(--puce); }
+.lienRail { text-decoration: underline; text-underline-offset: 3px; }
+.pilules { display: grid; gap: 8px; }
+.pilules :global(.btn) { min-height: 36px; width: 100%; }
+
+.zone { margin-left: 288px; min-height: 100dvh; display: flex; flex-direction: column; }
+.zone main { flex: 1; }
+.zone footer { display: flex; flex-wrap: wrap; gap: 6px 20px; padding-block: 28px 24px; font-size: 13px; line-height: 17px; color: var(--ink-sourd); }
+.zone footer a { color: var(--ink-sourd); }
+
+.barre { display: none; }
+.voile { display: none; }
+@media (max-width: 960px) {
+  .barre {
+    position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 8px; height: var(--barre);
+    padding: 0 12px 0 6px; background: var(--toile);
+  }
+  .bascule { width: 40px; height: 40px; border: 0; border-radius: 0; background: none; color: var(--ink-calme); display: grid; place-items: center; cursor: pointer; }
+  .bascule:hover { background: var(--puce); }
+  .barre .marque { margin-right: auto; }
+  .petitBtn { min-height: 36px; padding: 0 12px; }
+  .rail { transform: translateX(-100%); transition: transform .2s var(--ease); box-shadow: none; }
+  .rail.ouvert { transform: none; box-shadow: var(--ombre-2); }
+  .voile { display: block; position: fixed; inset: 0; z-index: 25; background: rgba(31, 31, 31, .24); opacity: 0; pointer-events: none; transition: opacity .2s; }
+  .voile.ouvert { opacity: 1; pointer-events: auto; }
+  .zone { margin-left: 0; }
+}
+
+/* barre du haut : raccourcis du compte, à droite (inspirée de getdesign.md) */
+.raccourcis { position: sticky; top: 0; z-index: 20; display: flex; justify-content: flex-end; align-items: center; gap: 8px;
+  padding: 12px 24px; background: var(--toile); border-bottom: 1px solid var(--filet); }
+.pastille { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; border: 1px solid var(--filet);
+  border-radius: 0; background: var(--carte); color: var(--ink); font: 450 14px/1 var(--texte); text-decoration: none; cursor: pointer; }
+.pastille:hover { background: var(--puce); }
+.pastille:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.pastille :global(.mono) { font-family: var(--mono); font-size: 13px; }
+.etoile { color: #b98a00; }
+:global(:root[data-theme='sombre']) .etoile { color: var(--primaire); }
+.favoris { font-weight: 600; }
+:global(:root[data-theme='sombre']) .favoris { color: var(--primaire); }
+.plein { background: var(--primaire); color: var(--sur-primaire); border-color: var(--primaire); }
+.plein:hover { background: var(--accent-600); }
+@media (max-width: 960px) { .raccourcis { display: none; } }
+
+/* lien « Soutenir » de la barre du haut, comme le bouton Sponsor de Lucide (ADR-032) */
+.soutenir { color: var(--primaire); border-color: var(--primaire); font-weight: 600; }
+.soutenir span { font-size: 14px; }

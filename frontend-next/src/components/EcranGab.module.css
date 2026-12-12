@@ -1,0 +1,17 @@
+.hote { display: block; container-type: inline-size; }
+.borne { padding: 2.2cqw; border-radius: 0; background: #1C1C1E; }
+.ecran { position: relative; aspect-ratio: 4 / 3; background: #fff; color: #0B1F22; border-radius: 0; overflow: hidden;
+  display: grid; grid-template-rows: 12% 1fr 13%; }
+.bande { background: var(--banque); color: #fff; display: flex; align-items: center; gap: 2cqw; transition: background-color .5s var(--ease);
+  padding: 0 4.5cqw; font-weight: 600; font-size: 2.5cqw; letter-spacing: -0.01em; }
+.pastille { width: 3.4cqw; height: 3.4cqw; border-radius: 0; background: rgba(255,255,255,.92); }
+.heure { margin-left: auto; font-weight: 500; opacity: .8; font-variant-numeric: tabular-nums; }
+.corps { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; align-items: center; gap: 3cqw; padding: 0 5cqw; }
+.msg { grid-column: 1; grid-row: 1; font-family: var(--titre); font-size: 4.8cqw; line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; color: var(--banque);
+  transition: color .5s var(--ease); animation: msg .7s var(--ease) both; }
+.ico { grid-column: 2; grid-row: 1; width: 100%; max-width: 36cqw; justify-self: center; animation: ico .8s var(--ease) both; }
+.pied { display: flex; justify-content: space-between; align-items: center; padding: 0 4.5cqw; border-top: 1px solid #E6ECED; font-size: 2.2cqw; font-weight: 500; }
+.touche { padding: 1cqw 2.4cqw; border-radius: 0; background: #F1F5F5; color: #56686B; }
+.valider { background: var(--banque); color: #fff; transition: background-color .5s var(--ease); }
+@keyframes msg { from { opacity: 0; transform: translateY(8px); } }
+@keyframes ico { from { opacity: 0; transform: translateX(16px) scale(.92) rotate(-3deg); } }

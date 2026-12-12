@@ -1,0 +1,22 @@
+.entete { padding-block: 88px 56px; display: grid; gap: 20px; }
+.tickets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: start; padding-block: 48px; margin-bottom: 112px; border-radius: 0; padding-inline: 28px; }
+@media (max-width: 960px) { .tickets { grid-template-columns: minmax(0, 1fr); } }
+.tableau { margin-top: 32px; }
+.rang { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--sep); font-size: 15px; }
+.rang.tete { font-weight: 540; font-size: 14px; }
+@media (max-width: 640px) {
+  .rang { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .rang.tete { display: none; }
+  .rang span[role='rowheader'] { font-weight: 540; }
+  .rang span[role='cell']::before { content: attr(data-l) ' : '; color: var(--gris); }
+}
+.unite { margin-top: 48px; }
+.unites { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.unites > div { background: var(--carte); border-radius: 0; box-shadow: var(--ombre-1); padding: 20px; display: grid; gap: 6px; }
+.unites p:first-child { font-weight: 540; }
+@media (max-width: 640px) { .unites { grid-template-columns: minmax(0, 1fr); } }
+.faq { margin-top: 32px; }
+.faq details { border-color: rgba(0,0,0,.12) !important; }
+.faq details { border-bottom: 1px solid var(--sep); padding: 18px 0; }
+.faq summary { cursor: pointer; font-weight: 500; }
+.faq details p { margin-top: 10px; max-width: 70ch; }

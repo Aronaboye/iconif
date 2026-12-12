@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: atm-studio-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5437/atmstudio}
+    username: ${DB_USER:atmstudio}
+    password: ${DB_PASSWORD:atmstudio}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    # Vide = tout s'applique, y compris la démo `context:dev`. Mettre `prod` en production.
+    contexts: ${LIQUIBASE_CONTEXTS:}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # jwk-set-uri (et non issuer-uri) : l'API démarre sans Keycloak, le JWKS est lu au premier jeton.
+          jwk-set-uri: ${KEYCLOAK_JWKS_URI:http://localhost:8184/realms/atm-studio/protocol/openid-connect/certs}
+
+server:
+  port: ${SERVER_PORT:8097}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+atm:
+  security:
+    issuer: ${KEYCLOAK_ISSUER:http://localhost:8184/realms/atm-studio}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:4310}
+  icones:
+    # Fichiers produits par icons/ (node build.mjs pour la 2D, scripts/detourer-3d.py pour la 3D).
+    dir: ${ICONES_DIR:../icons/dist}

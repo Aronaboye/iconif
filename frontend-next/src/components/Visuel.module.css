@@ -1,0 +1,2 @@
+.img { display: block; width: 100%; height: auto; transition: opacity .35s var(--ease), filter .35s var(--ease); }
+.attente { opacity: .55; filter: saturate(.4); }

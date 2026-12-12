@@ -1,0 +1,11 @@
+.hote { display: grid; gap: 10px; }
+.tete { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.onglets { display: inline-flex; padding: 3px; gap: 2px; border-radius: 0; background: var(--puce); }
+.onglets button { min-height: 32px; padding: 0 14px; border: 0; border-radius: 0; background: none; color: var(--ink-sourd); font: 500 13px/17px var(--texte); cursor: pointer; }
+.onglets button[aria-selected='true'] { background: var(--carte); color: var(--ink-noir); box-shadow: var(--ombre-2); }
+.copier { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border: 0; border-radius: 0; background: none; color: var(--lien); font: 500 13px/17px var(--texte); cursor: pointer; }
+.copier:hover { background: var(--accent-50); }
+.hote pre { margin: 0; max-height: 280px; overflow: auto; padding: 16px 18px; border-radius: 0; background: var(--carte); box-shadow: var(--ombre-1);
+  font: 400 12.5px/1.6 ui-monospace, 'SFMono-Regular', Consolas, monospace; color: var(--ink); white-space: pre; tab-size: 2; }
+.hote pre:focus-visible { outline: 2px solid var(--lien); outline-offset: 2px; }
+.note { font-size: 13px; line-height: 17px; color: var(--ink-sourd); }

@@ -1,0 +1,41 @@
+# Environnement local Iconif : Postgres 5437, Keycloak 8184, API 8097, site 4310.
+services:
+  postgres:
+    image: postgres:17
+    container_name: atmstudio-postgres
+    environment:
+      POSTGRES_DB: atmstudio
+      POSTGRES_USER: atmstudio
+      POSTGRES_PASSWORD: atmstudio
+    ports:
+      - "5437:5432"
+    volumes:
+      - atmstudio-pg:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  # Identité : realm « atm-studio » importé au premier démarrage (inscription ouverte, comptes de démo).
+  # Console d'administration : http://localhost:8184 (admin/admin).
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.7
+    container_name: atmstudio-keycloak
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports:
+      - "8184:8080"
+    volumes:
+      - ./deploy/keycloak/atm-studio-realm.json:/opt/keycloak/data/import/atm-studio-realm.json:ro
+      # Thème de connexion au design d'ATM Studio (realm : loginTheme = atm-studio).
+      - ./deploy/keycloak/themes/atm-studio:/opt/keycloak/themes/atm-studio:ro
+    restart: unless-stopped
+
+volumes:
+  atmstudio-pg:
+
+# Sous-réseau fixe : les plages automatiques de Docker sont épuisées sur ce poste.
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 10.231.0.0/24

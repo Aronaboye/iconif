@@ -1,0 +1,5 @@
+{
+  "carte-retirer": 4, "carte-inserer": 2, "carte-retenue": 3, "carte-sans-contact": 2,
+  "code-saisir": 2, "clavier-cacher": 1, "billets-prendre": 4, "ticket-prendre": 2,
+  "depot-billets": 4, "retrait-qr": 2, "patienter": 1, "hors-service": 2
+}

@@ -1,0 +1,54 @@
+/* Titre en orbite (page d'accueil). Angles droits (ADR-018), pas d'ombres portées : filet seul (ADR-017). */
+@property --rot { syntax: '<angle>'; inherits: true; initial-value: 0deg; }
+
+.scene { position: relative; container-type: size; height: clamp(640px, 86vh, 860px); margin-inline: auto; width: 100%; overflow: hidden; }
+
+.orbite { position: absolute; inset: 0; --rx: 41cqw; --ry: 39cqh; animation: tour 150s linear infinite; }
+@keyframes tour { to { --rot: 360deg; } }
+/* survol d'une vignette, animations coupées ou moins de mouvement : l'orbite s'arrête */
+.scene:has(.vignette:hover, .vignette:focus-visible) .orbite { animation-play-state: paused; }
+:global(:root[data-fx='off']) .orbite { animation: none; }
+@media (prefers-reduced-motion: reduce) { .orbite { animation: none; } }
+
+.vignette { position: absolute; left: 50%; top: 50%; width: var(--t); text-decoration: none; z-index: 1;
+  transform: translate(-50%, -50%) translate(calc(cos(var(--a) + var(--rot)) * var(--rx)), calc(sin(var(--a) + var(--rot)) * var(--ry)));
+  animation: entree .7s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 55ms); }
+@keyframes entree { from { opacity: 0; scale: .6; } }
+:global(:root[data-fx='off']) .vignette { animation: none; }
+@media (prefers-reduced-motion: reduce) { .vignette { animation: none; } }
+
+.cadre { display: block; aspect-ratio: 1; background: var(--carte); border: 1px solid var(--filet); overflow: hidden; transition: scale .25s ease, border-color .2s; }
+.cadre > * { display: block; width: 100%; height: 100%; object-fit: contain; }
+.argile .cadre, .collection .cadre, .reel .cadre { padding: 10%; background: #fff; }
+.reel .cadre { padding: 6%; }
+.plat .cadre { padding: 24%; }
+.vignette:hover .cadre, .vignette:focus-visible .cadre { scale: 1.08; border-color: var(--ink); }
+.vignette:focus-visible { outline: none; }
+
+/* nom au survol, comme une pastille sous la vignette */
+.etiquette { position: absolute; left: 50%; top: calc(100% + 8px); translate: -50% 0; white-space: nowrap; padding: 4px 8px;
+  background: var(--ink); color: var(--toile); font: 500 12px/1.2 var(--texte); opacity: 0; transition: opacity .15s; pointer-events: none; }
+.vignette:hover .etiquette, .vignette:focus-visible .etiquette { opacity: 1; }
+.vignette:hover, .vignette:focus-visible { z-index: 3; }
+
+.centre { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; z-index: 2; }
+.centre > * { pointer-events: auto; max-width: min(640px, 58cqw); }
+
+.bande { display: none; }
+
+@media (max-width: 760px) {
+  .scene { height: auto; container-type: normal; overflow: visible; padding-block: 32px 8px; }
+  .orbite { display: none; }
+  .centre { position: static; }
+  .centre > * { max-width: 100%; }
+  .bande { display: block; overflow: hidden; margin: 36px -20px 0; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+  .piste { display: flex; gap: 10px; width: max-content; animation: defile 70s linear infinite; }
+  .petite { flex: none; width: 92px; }
+  .petite:nth-child(3n) { width: 76px; margin-top: 14px; }
+  .petite:nth-child(4n) { width: 104px; }
+  .bande:has(.petite:active) .piste { animation-play-state: paused; }
+  :global(:root[data-fx='off']) .piste { animation: none; }
+  :global(:root[data-fx='off']) .bande { overflow-x: auto; }
+}
+@keyframes defile { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .piste { animation: none; } .bande { overflow-x: auto; } }
