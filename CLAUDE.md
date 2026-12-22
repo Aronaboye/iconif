@@ -20,7 +20,7 @@ Ne suivre que les ADR au statut « accepté ». Ne jamais reproposer une option 
 - Collection 3D `reel` photoréaliste rendue sous Blender par scripts (`icons/blender/`), neutre, sans marque réelle (ADR-013).
 - Collection `reel` : variante `<mise>--<vue>--<design>` ; 6 mises en scène (flèches autorisées, vert du voyant) × 3 vues × 4 designs pré-rendus, autres designs sur demande Studio ; pas de recoloration ; molette de position sur le site (ADR-015, remplace ADR-014 en partie).
 - Site en Next.js (`frontend-next/`, port 4310), Angular supprimé après migration complète ; keycloak-js, jetons Gemini, Motion React, rewrites `/api` vers l'API (ADR-016, rouvre l'option rejetée dans ADR-012).
-- Direction « Figma » : monochrome noir et blanc, pilules noires pour l'action principale, aplats pastel (un par écran) pour le récit, Inter + JetBrains Mono, pas d'ombres ; rail gardé (ADR-017, remplace ADR-011).
+- Direction « Figma » : aplats pastel (un par écran) pour le récit, Inter + JetBrains Mono, pas d'ombres ; rail gardé (ADR-017 ; rayons : ADR-018, couleur d'action : ADR-027).
 - Angles droits partout : aucun `border-radius` sur le site, boutons rectangulaires, molette carrée (ADR-018).
 - Deux thèmes : clair (Figma) et sombre façon getdesign.md (#0d0d0e, accent #d6ff3a, titres en capitales grasses), interrupteur dans le rail ; les `.bloc` pastel gardent des jetons clairs (ADR-019).
 - Marque : bleu banque #13357a pour l'action, les liens et le logo (ADR-027), lime #dceeb1 en accent (étiquettes, rail actif, Pro), ex-marine (ADR-025), noir pour l'encre ; lilas retiré, pas de crème, rose, menthe, corail ni magenta (ADR-020, ADR-022).
